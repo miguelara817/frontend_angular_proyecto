@@ -1,1 +1,12 @@
-<p>login works!</p>
+<h1>Ingresar</h1>
+DATOS: {{ loginForm.value | json}}
+VALIDACION: {{ loginForm.valid }}
+<form [formGroup]="loginForm">
+    <label for="corr">Ingrese correo</label>
+    <input type="email" formControlName="email">
+    <br>
+    <label for="pass">Ingrese su contraseña</label>
+    <input type="password" formControlName="password">
+    <br>
+    <button type="submit" [disabled]="!loginForm.valid">Ingresar</button>
+</form>
