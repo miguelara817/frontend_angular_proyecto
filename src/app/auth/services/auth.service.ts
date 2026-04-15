@@ -11,6 +11,6 @@ export class AuthService {
   http = inject(HttpClient)
 
   funConectarBackendExterno(credenciales: any) {
-    return this.http.post(`${this.urlBase}/Auth/login`, credenciales);
+    return this.http.post(`${this.urlBase}/api/Auth/login`, credenciales);
   }
 }

@@ -1,2 +1,21 @@
 <h1>Lista Usuarios</h1>
-{{ usuarios }}
+<table border="1">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Correo</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (user of usuarios(); track $index) {
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.nombre }}</td>
+                <td>{{ user.correo }}</td>
+                <td></td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -25,10 +25,13 @@ export class Login {
     this.authService.funConectarBackendExterno(this.loginForm.value).subscribe(
       (res: any) => {
         console.log(res);
+
+        localStorage.setItem("token", res.token);
         
-        this.router.navigate(["/admin/perfil"])
+        this.router.navigate(["/admin/usuario"])
       },
       (error) => {
+        console.log(error);
         alert('Credenciales incorrectas')
       }
 
