@@ -12,7 +12,8 @@ import { AuthService } from '../../services/auth.service';
 export class Login {
 
   loginForm = new FormGroup({
-    email: new FormControl('', [Validators.email, Validators.required]),
+    // email: new FormControl('', [Validators.email, Validators.required]),
+    username: new FormControl('', [Validators.required]),
     password: new FormControl('', [Validators.required, Validators.minLength(6), Validators.maxLength(20)])
   });
 
@@ -24,10 +25,13 @@ export class Login {
     this.authService.funConectarBackendExterno(this.loginForm.value).subscribe(
       (res: any) => {
         console.log(res);
+
+        localStorage.setItem("token", res.token);
         
-        this.router.navigate(["/admin/perfil"])
+        this.router.navigate(["/admin/usuario"])
       },
       (error) => {
+        console.log(error);
         alert('Credenciales incorrectas')
       }
 
